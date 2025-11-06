@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>俄罗斯方块</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="left">
+        <canvas id="board" width="300" height="600"></canvas>
+        <div class="controls">
+          <button id="btn-start">开始/重启 (R)</button>
+          <button id="btn-pause">暂停/继续 (P)</button>
+        </div>
+      </div>
+      <div class="right">
+        <div class="panel">
+          <div class="stat"><span>分数</span><strong id="score">0</strong></div>
+          <div class="stat"><span>等级</span><strong id="level">1</strong></div>
+          <div class="stat"><span>消行</span><strong id="lines">0</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-title">音频</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <label style="display:flex;align-items:center;gap:6px">
+              <input id="audio-mute" type="checkbox" /> 静音
+            </label>
+            <label style="display:flex;align-items:center;gap:6px">
+              音量 <input id="audio-volume" type="range" min="0" max="1" step="0.01" value="0.6" />
+            </label>
+            <button id="btn-bgm">背景音乐 开/关</button>
+          </div>
+        </div>
+        <div class="next-hold">
+          <div class="card">
+            <div class="card-title">下一个</div>
+            <canvas id="next" width="120" height="120"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-title">暂存 (C)</div>
+            <canvas id="hold" width="120" height="120"></canvas>
+          </div>
+        </div>
+        <div class="help">
+          <div class="card">
+            <div class="card-title">操作说明</div>
+            <ul>
+              <li>←/→: 左右移动</li>
+              <li>↓: 软降</li>
+              <li>空格: 速降</li>
+              <li>Z / X: 逆时针/顺时针旋转</li>
+              <li>C: 暂存/交换</li>
+              <li>P: 暂停/继续, R: 重启</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="tetris.js"></script>
+  </body>
+  </html>
+
+
